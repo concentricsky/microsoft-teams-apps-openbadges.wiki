@@ -20,9 +20,14 @@ To begin, you will need:
 
 ## Step 1 : Set up Badgr registration
 
-1. User account to sign in [Badgr website](https://badgr.com/) 
+1. User account to sign in [US Server Badgr website](https://badgr.com/) 
     - If this is the first time you are setting up an account in Badgr, then please Sign up
     - Sign in to [Badgr website](https://badgr.com/auth/login) with user account (aka super user)
+    - Please notate which server location you are using:
+        - US - https://api.badgr.io
+        - AU - https://au.badgr.com
+        - EU - https://eu.badgr.com
+        - CA - https://ca.badgr.com
 
 2. After successful sign in, please go to [Issuer](https://badgr.com/issuers) menu and add Create new issuer. For more help, please [refer](https://support.badgr.com/portal/kb/articles/creating-an-issuer-and-ba)
     - Please add details in Issuer form
@@ -36,24 +41,25 @@ To begin, you will need:
 3. We recommend to [create few badges](https://support.badgr.com/portal/kb/articles/creating-badges-as-an-issuer-in-badgr) after this step. These badges will be available for all users in your company once they sign in via Open Badges teams application. 
         - _tip_: Please upload badges images instead of random images
 
-4. Client Id and client secret from Badgr
+4. Client Id and client secret from Badgr (Needed in Step 4)
 	 - To get client id and client secret, please send email to Badgr support team with following details 
 		 - Mail address : support@badgr.com
 		 - Subject : <your comapny name> : Client Id and secret for Open Badges Microsoft Teams app
 		 - Body: Please make sure to add below information in email
 			- Badgr account email - (Your Badgr account email)
+                        - Badgr account server location (US, CA, EU, AU) from step 1.1
 			- Redirect URL - https://token.botframework.com/.auth/web/redirect
-            - Website URL - https://open-badges-{yourcompanyname}.azurewebsites.net (please make sure to use the same URL you are planning for deployment)
-            - Service name 
-            - Application logo (optional)
-            - Privacy policy URL of your organization 
-            - Terms of service URL of your organization 
-     - Badgr support team will revert back within 2-3 business day with link to access client id and secret 
-     - Please copy and save the client id and secret as it will be used while setting up the authentication in later steps
+            - Website URL - https://open-badges-{yourcompanyname}.azurewebsites.net (please make sure to use the same URL you are planning for deployment and remove the {} symbols)
+            - Service name (required)
+            - Application logo (optional, will use MS Teams logo if none provided)
+            - Privacy policy URL of your organization (required for step 5.2 even if not functional yet)
+            - Terms of service URL of your organization (required for step 5.2 even if not functional yet)
+     - Badgr support team will revert back within 2-3 business day with link to access client id and secret via Owncloud secure file share.
+     - Please copy and save the client id and secret as it will be used while setting up the authentication in steps 4.4c and 4.4d
 
 By this time, you should have following details : 
- - User account and password of Issuer owner 
- - Issuer name
+ - User account email and password of Issuer owner in Badgr
+ - Issuer name within Badgr
  
 ## Step 2: Register Azure Active Directory applications
 
@@ -83,7 +89,7 @@ By this time, you should have following details :
 
 - Record the Application (client) ID value. You will use this value later as the Client ID when you register your Microsoft Azure Active Directory application with your bot.
 
-- Also record the Directory (tenant) ID value. You will also use this to register this application with your bot.
+- Also record the Directory (tenant) ID value. You will also use this to register this application with your bot (Step 3.6c).
 
 [[/Images/OverviewPage.PNG|Registration overview page]]
 
@@ -97,7 +103,7 @@ By this time, you should have following details :
 
 - Click Add
 
-- Before leaving this page, record the secret. You will use this value later as the Client secret when you register your Microsoft Azure Active Directory application with your bot. 
+- Before leaving this page, record the secret. You will use this value later as the Client secret when you register your Microsoft Azure Active Directory application with your bot. Application Secret = Bot Client Secret (Step 3.6b).
 
 You now have an application registered in Microsoft Azure Active Directory.
 
@@ -121,7 +127,7 @@ You now have an application registered in Microsoft Azure Active Directory.
 
 - Key Vault
 
-5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
+5. Enter a "Base Resource Name", which the template uses to generate names for the other resources. (no spaces)
 
 - The app service name [Base Resource Name] must be available. For example, if you select Open Badges as the base name, the name Open Badges must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 
@@ -135,7 +141,13 @@ You now have an application registered in Microsoft Azure Active Directory.
 
 	c. **Tenant ID**: Tenant ID where application is hosted (from step 2)
 
-	d. **Badge provider base URL**:  https://api.badgr.io 
+	d. **Badge provider base URL**:  US - https://api.badgr.io 
+
+             - AU - https://api.au.badgr.io/
+
+             - EU - https://api.eu.badgr.io/
+
+             - CA - https://api.ca.badgr.io/
 
 	e. **Issuer entity name**: User need to provide Issuer group entity name (created in Step 1)
 
@@ -174,15 +186,35 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
     b. For Service Provider, select Generic Oauth 2. 
 
-    c. For Client ID, enter the application (client) ID that Badgr team has provided.
+    c. For Client ID, enter the application (client) ID that Badgr team has provided from step 1.4.
 
-    d. For Client secret, enter the secret that you have received from Badgr team.
+    d. For Client secret, enter the secret that you have received from Badgr team from step 1.4.
 
-    e. For Authorization URL, use https://badgr.io/auth/oauth2/authorize 
+    e. For Authorization URL, use https://badgr.io/auth/oauth2/authorize (US Server ONLY)
 
-    f. For Token URL, use https://api.badgr.io/o/token
+          - AU - https://au.badgr.com/auth/oauth2/authorize. 
 
-    g. For Refresh URL, use https://api.badgr.io/o/token
+          - EU - https://eu.badgr.com/auth/oauth2/authorize. 
+
+          - CA - https://ca.badgr.com/auth/oauth2/authorize. 
+
+          - **NOTE:** Only use this if you are using the free version of Badgr. If you are a paying customer subscribed to Badgr Pro, please use the production domain provided during implementation. Example URL https://www.{company name}.badgr.com/auth/oauth2/authorize. If your organization has a custom domain, add “/auth/oauth2/authorize” to the end of it.
+
+    f. For Token URL, use https://api.badgr.io/o/token (US Server ONLY)
+
+          - AU - https://api.au.badgr.io/o/token
+
+          - EU - https://api.eu.badgr.io/o/token
+
+          - CA - https://api.ca.badgr.io/o/token
+
+    g. For Refresh URL, use https://api.badgr.io/o/token (US Server ONLY)
+
+          - AU - https://api.au.badgr.io/o/token
+
+          - EU - https://api.eu.badgr.io/o/token
+
+          - CA - https://api.ca.badgr.io/o/token
 
     h. For Scopes, enter the names of the permission you chose from application registration: rw:backpack rw:profile rw:issuer
 
@@ -204,13 +236,13 @@ Create Teams app package:
 
 - developer.termsOfUseUrl
 
-4. Change the `<<botId>>` placeholder to your Azure Active Directory application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
+4. Change the `<<botId>>` placeholder to your Azure Active Directory application's ID from step 3.11. This is the same GUID that you entered in the template under "Bot Client ID".
 
 5. In the "validDomains" section, replace the `<<appDomain>>` with your bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "contosoBadgr" as the base name, change the placeholder to contosoBadgr.azurewebsites.net.
 
 [[/Images/Manifest.PNG|Teams manifest folder]]
 
-6. Create a ZIP package with the manifest.json,color.png, and outline.png. The two image files are the icons for your app in Teams.
+6. Create a ZIP package with the manifest.json,color.png, and outline.png. The two image files are the icons for your app in Teams. If the names of the .png files differ, be sure to update the file names to match in the manifest file.````
 
 - Name this package OpenBadges.zip.
 
