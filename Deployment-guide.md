@@ -2,42 +2,37 @@
 
 To begin, you will need:
 
-- User account to sign in [Badgr website](https://badgr.com/) (preferrably an email enabled service account as it will be further used as owner). 
-    
+- User account to sign in [Badgr website](https://badgr.com/) (Choose one of the available regions: US, CA, AU, EU and remember your selection)
 - An Azure subscription where you can create the following kinds of resources:
-
 - App service
-
 - App service plan
-
 - Bot channels registration
-
 - Azure Key Vault
-
 - Application Insights
-
 - A copy of the Badgr app GitHub repo [URL](https://github.com/OfficeDev/microsoft-teams-apps-openbadge)
+
 
 ## Step 1 : Set up Badgr registration
 
-1. User account to sign in [US Server Badgr website](https://badgr.com/) 
+1. User account to sign in [US Server Badgr website](https://badgr.com/)  
+
     - If this is the first time you are setting up an account in Badgr, then please Sign up
     - Sign in to [Badgr website](https://badgr.com/auth/login) with user account (aka super user)
     - Please notate which server location you are using:
-        - US - https://api.badgr.io
-        - AU - https://au.badgr.com
-        - EU - https://eu.badgr.com
-        - CA - https://ca.badgr.com
-1. After successful sign in, please go to [Issuer](https://badgr.com/issuers) menu and add Create new issuer. For more help, please [refer](https://support.badgr.com/portal/kb/articles/creating-an-issuer-and-ba)
+        - US - https://badgr.com (API at api.badgr.io)
+        - AU - https://au.badgr.com (API at api.au.badgr.io)
+        - EU - https://eu.badgr.com (API at api.eu.badgr.io)
+        - CA - https://ca.badgr.com (API at api.ca.badgr.io)
+1. After successful sign in, please go to [Issuers](https://badgr.com/issuers) menu and add Create new issuer. For more help, please [refer](https://support.badgr.com/portal/kb/articles/creating-an-issuer-and-ba)
     - Please add details in Issuer form
         - Name (for e.g. Fabrikam University). Please make sure that the issuer name is not used before to avoid unwanted conflicts. 
-        - Website URL (for e.g. https://www.fabrikam.com/)
+        - Website URL (for e.g. https://www.fabrikam.com/ )
         - Contact Email - please select the same email account you have signed up
         - Description - Add your group description 
         - Please read the policy and click Create Issuer 
     - Please copy the name of Issuer as it will be used at later steps
 1. We recommend to [create few badges](https://support.badgr.com/portal/kb/articles/creating-badges-as-an-issuer-in-badgr) after this step. These badges will be available for all users in your company once they sign in via Open Badges teams application. 
-        - _tip_: Please upload badges images instead of random images
+    - _tip_: Please upload badges images instead of random images
 1. Client Id and client secret from Badgr (Needed in Step 4)
     - To get client id and client secret, please send email to Badgr support team with following details 
         - Mail address: support@badgr.com
@@ -45,8 +40,8 @@ To begin, you will need:
         - Body: Please make sure to add below information in email
             - Badgr account email - (Your Badgr account email)
             - Badgr account server location (US, CA, EU, AU) from step 1.1
-            - Redirect URL - https://token.botframework.com/.auth/web/redirect
-            - Website URL - https://open-badges-{yourcompanyname}.azurewebsites.net (please make sure to use the same URL you are planning for deployment and remove the {} symbols)
+            - Redirect URL - `https://token.botframework.com/.auth/web/redirect`
+            - Website URL - `https://open-badges-{yourcompanyname}.azurewebsites.net` (please make sure to use the same URL you are planning for deployment and remove the `{}` symbols)
             - Service name (required)
             - Application logo (optional, will use MS Teams logo if none provided)
             - Privacy policy URL of your organization (required for step 5.2 even if not functional yet)
@@ -57,10 +52,12 @@ To begin, you will need:
 By this time, you should have following details : 
 - User account email and password of Issuer owner in Badgr
 - Issuer name within Badgr
- 
+
+
 ## Step 2: Register Azure Active Directory applications
 
-1. Open the Azure Active Directory panel in the Azure portal. If you are not in the correct tenant, click Switch directory to switch to the correct tenant. (For instruction on creating a tenant, see Access the portal and create a tenant.)
+1. Open the Azure Active Directory panel in the Azure portal. If you are not in the correct tenant, click Switch directory to switch to the correct tenant. (For instruction on creating a tenant, see Access the portal and create a tenant.)  
+
 1. Open the App registrations panel.
 1. In the App registrations panel, click New registration.
 1. Fill in the required fields and create the app registration.
@@ -73,8 +70,7 @@ By this time, you should have following details :
         - Click Register
     - Once it is created, Azure displays the Overview page for the app.
     - Record the Application (client) ID value. You will use this value later as the Client ID when you register your Microsoft Azure Active Directory application with your bot.
-        - Also record the Directory (tenant) ID value. You will also use this to register this application with your bot (Step 3.6c) 
- 
+        - Also record the Directory (tenant) ID value. You will also use this to register this application with your bot (Step 3.6c)  
 [[/Images/OverviewPage.PNG|Registration overview page]]
 1. In the navigation pane, click Certificates & secrets to create a secret for your application.
     - Under Client secrets, click New client secret.
@@ -84,6 +80,7 @@ By this time, you should have following details :
     - Before leaving this page, record the secret. You will use this value later as the Client secret when you register your Microsoft Azure Active Directory application with your bot. Application Secret = Bot Client Secret (Step 3.6b).
 
 You now have an application registered in Microsoft Azure Active Directory.
+
 
 ## Step 3: Deploy to your Azure subscription
 
@@ -122,7 +119,9 @@ You now have an application registered in Microsoft Azure Active Directory.
 
 
 ## Step 4: Set up authentication for bot
-1. Note the name of the bot that you deployed, which is [BaseResourceName].
+
+1. Note the name of the bot that you deployed, which is [BaseResourceName].  
+
 1. Go to azure portal [here](https://portal.azure.com/) and search for your bot.
 1. Click on the bot in the application list. Under "Settings", click on "Add Setting".
 1. Fill in the form as follows:
@@ -146,41 +145,32 @@ You now have an application registered in Microsoft Azure Active Directory.
     1. For Scopes, enter the names of the permission you chose from application registration: rw:backpack rw:profile rw:issuer
 1. Click Save.
 
+
 ## Step 5: Create the Teams app packages
 
 Create Teams app package:
+1. Open the Manifest\manifest.json file in a text editor.  
 
-1. Open the Manifest\manifest.json file in a text editor.
-
-2. Change the placeholder fields in the manifest to values appropriate for your organization.
-
-- developer.name ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer))
-
-- developer.websiteUrl
-
-- developer.privacyUrl
-
-- developer.termsOfUseUrl
-
-4. Change the `<<botId>>` placeholder to your Azure Active Directory application's ID from step 3.11. This is the same GUID that you entered in the template under "Bot Client ID".
-
-5. In the "validDomains" section, replace the `<<appDomain>>` with your bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "contosoBadgr" as the base name, change the placeholder to contosoBadgr.azurewebsites.net.
-
+1. Change the placeholder fields in the manifest to values appropriate for your organization.
+    - developer.name ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer))
+    - developer.websiteUrl 
+    - developer.privacyUrl
+    - developer.termsOfUseUrl
+1. Change the `<<botId>>` placeholder to your Azure Active Directory application's ID from step 3.11. This is the same GUID that you entered in the template under "Bot Client ID".
+1. In the "validDomains" section, replace the `<<appDomain>>` with your bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "contosoBadgr" as the base name, change the placeholder to contosoBadgr.azurewebsites.net.  
 [[/Images/Manifest.PNG|Teams manifest folder]]
+1. Create a ZIP package with the manifest.json,color.png, and outline.png. The two image files are the icons for your app in Teams. If the names of the .png files differ, be sure to update the file names to match in the manifest file.````
+    - Name this package OpenBadges.zip.
+    - Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders.
 
-6. Create a ZIP package with the manifest.json,color.png, and outline.png. The two image files are the icons for your app in Teams. If the names of the .png files differ, be sure to update the file names to match in the manifest file.````
-
-- Name this package OpenBadges.zip.
-
-- Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders.
 
 ## Step 6: Run the apps in Microsoft Teams
 
-1. If your tenant has sideloading apps enabled, you can install your app by following the instructions [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams)
+1. If your tenant has sideloading apps enabled, you can install your app by following the instructions [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams)  
 
-2. You can also upload it to your tenant's app catalog, so that it can be available for everyone in your tenant to install. See [here](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams)
+1. You can also upload it to your tenant's app catalog, so that it can be available for everyone in your tenant to install. See [here](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams)
+1. Install the end-user app (the OpenBadges.zip package) to your users.
 
-3. Install the end-user app (the OpenBadges.zip package) to your users.
 
 # Troubleshooting
 
