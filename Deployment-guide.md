@@ -2,7 +2,8 @@
 
 To begin, you will need:
 
-- User account to sign in [Badgr website](https://badgr.com/) (Choose one of the available regions: US, CA, AU, EU and remember your selection)
+- User account to sign in to Badgr. Choose one of the available regions: [US](https://badgr.com/signup), [Canada](https://ca.badgr.com/signup), [Australia](https://au.badgr.com/signup), or [EU/Ireland](https://eu.badgr.com/signup) and remember your selection.  
+
 - An Azure subscription where you can create the following kinds of resources:
 - App service
 - App service plan
@@ -16,33 +17,33 @@ To begin, you will need:
 
 1. User account to sign in [US Server Badgr website](https://badgr.com/)  
 
-    - If this is the first time you are setting up an account in Badgr, then please Sign up
-    - Sign in to [Badgr website](https://badgr.com/auth/login) with user account (aka super user)
-    - Please notate which server location you are using:
+    - If this is the first time you are setting up an account in Badgr, then please Sign up with your preferred region.
+    - Sign in to Badgr with the account you created above.
+    - Please note which server location you are using:
         - US - https://badgr.com (API at api.badgr.io)
         - AU - https://au.badgr.com (API at api.au.badgr.io)
         - EU - https://eu.badgr.com (API at api.eu.badgr.io)
         - CA - https://ca.badgr.com (API at api.ca.badgr.io)
-1. After successful sign in, please go to [Issuers](https://badgr.com/issuers) menu and add Create new issuer. For more help, please [refer](https://support.badgr.com/portal/kb/articles/creating-an-issuer-and-ba)
+1. After successful sign in, please go to the [Issuers](https://badgr.com/issuers) menu and add Create new issuer. For more help, please [refer](https://support.badgr.com/portal/kb/articles/creating-an-issuer-and-ba)
     - Please add details in Issuer form
         - Name (for e.g. Fabrikam University). Please make sure that the issuer name is not used before to avoid unwanted conflicts. 
-        - Website URL (for e.g. https://www.fabrikam.com/ )
+        - Website URL (for e.g. http://fabrikam.com/ )
         - Contact Email - please select the same email account you have signed up
         - Description - Add your group description 
         - Please read the policy and click Create Issuer 
-    - Please copy the name of Issuer as it will be used at later steps
+    - Please note the name of Issuer as it will be used at later steps
 1. We recommend to [create few badges](https://support.badgr.com/portal/kb/articles/creating-badges-as-an-issuer-in-badgr) after this step. These badges will be available for all users in your company once they sign in via Open Badges teams application. 
-    - _tip_: Please upload badges images instead of random images
-1. Client Id and client secret from Badgr (Needed in Step 4)
+    - _tip_: Decide a few badges that you would like to allow team members to award to each other. Upload badge images that match your brand and program instead of random images.
+1. Client id and client secret from Badgr (Needed in Step 4)
     - To get client id and client secret, please send email to Badgr support team with following details 
         - Mail address: support@badgr.com
-        - Subject: <your comapny name> : Client Id and secret for Open Badges Microsoft Teams app
+        - Subject: <your comapny name> : Client id and secret for Open Badges Microsoft Teams app
         - Body: Please make sure to add below information in email
             - Badgr account email - (Your Badgr account email)
             - Badgr account server location (US, CA, EU, AU) from step 1.1
             - Redirect URL - `https://token.botframework.com/.auth/web/redirect`
             - Website URL - `https://open-badges-{yourcompanyname}.azurewebsites.net` (please make sure to use the same URL you are planning for deployment and remove the `{}` symbols)
-            - Service name (required)
+            - Service name (required, for example "Fabrikam University Professional Development")
             - Application logo (optional, will use MS Teams logo if none provided)
             - Privacy policy URL of your organization (required for step 5.2 even if not functional yet)
             - Terms of service URL of your organization (required for step 5.2 even if not functional yet)
