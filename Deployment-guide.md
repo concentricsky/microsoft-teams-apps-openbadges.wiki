@@ -31,7 +31,7 @@ To begin, you will need:
         - Contact Email - please select the same email account you have signed up
         - Description - Add your group description 
         - Please read the policy and click Create Issuer 
-    - Please note the name of Issuer as it will be used at later steps
+    - Please note the name of Issuer as it will be used in step 3 section 6
 1. We recommend to [create few badges](https://support.badgr.com/portal/kb/articles/creating-badges-as-an-issuer-in-badgr) after this step. These badges will be available for all users in your company once they sign in via Open Badges teams application. 
     - _tip_: Decide a few badges that you would like to allow team members to award to each other. Upload badge images that match your brand and program instead of random images.
 1. Client id and client secret from Badgr (Needed in Step 4)
@@ -48,7 +48,7 @@ To begin, you will need:
             - Privacy policy URL of your organization (required for step 5.2 even if not functional yet)
             - Terms of service URL of your organization (required for step 5.2 even if not functional yet)
     - Badgr support team will revert back within 2-3 business day with link to access client id and secret via Owncloud secure file share.
-    - Please copy and save the client id and secret as it will be used while setting up the authentication in steps 4.4c and 4.4d
+    - Please copy and save the client id and secret as it will be used while setting up the authentication in steps 4.4.iii and 4.4.iv
 
 By this time, you should have following details : 
 - User account email and password of Issuer owner in Badgr
@@ -71,14 +71,14 @@ By this time, you should have following details :
         - Click Register
     - Once it is created, Azure displays the Overview page for the app.
     - Record the Application (client) ID value. You will use this value later as the Client ID when you register your Microsoft Azure Active Directory application with your bot.
-        - Also record the Directory (tenant) ID value. You will also use this to register this application with your bot (Step 3.6c)  
+        - Also record the Directory (tenant) ID value. You will also use this to register this application with your bot (Step 3.6.iii)  
 [[/Images/OverviewPage.PNG|Registration overview page]]
 1. In the navigation pane, click Certificates & secrets to create a secret for your application.
     - Under Client secrets, click New client secret.
     - Add a description to identify this secret from others you might need to create for this app, such as bot login.
     - Set Expires to Never
     - Click Add
-    - Before leaving this page, record the secret. You will use this value later as the Client secret when you register your Microsoft Azure Active Directory application with your bot. Application Secret = Bot Client Secret (Step 3.6b).
+    - Before leaving this page, record the secret. You will use this value later as the Client secret when you register your Microsoft Azure Active Directory application with your bot. Application Secret = Bot Client Secret (Step 3.6.ii).
 
 You now have an application registered in Microsoft Azure Active Directory.
 
@@ -160,7 +160,7 @@ Create Teams app package:
 1. Change the `<<botId>>` placeholder to your Azure Active Directory application's ID from step 3.11. This is the same GUID that you entered in the template under "Bot Client ID".
 1. In the "validDomains" section, replace the `<<appDomain>>` with your bot App Service's domain. This will be [BaseResourceName].azurewebsites.net. For example if you chose "contosoBadgr" as the base name, change the placeholder to contosoBadgr.azurewebsites.net.  
 [[/Images/Manifest.PNG|Teams manifest folder]]
-1. Create a ZIP package with the manifest.json,color.png, and outline.png. The two image files are the icons for your app in Teams. If the names of the .png files differ, be sure to update the file names to match in the manifest file.````
+1. Create a ZIP package with the manifest.json,color.png, and outline.png. The two image files are the icons for your app in Teams. If the names of the .png files differ, be sure to update the file names to match in the manifest file.
     - Name this package OpenBadges.zip.
     - Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders.
 
